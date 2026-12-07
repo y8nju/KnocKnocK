@@ -7,11 +7,13 @@ const path = require('path')
 const Room = require('../Models/Room');
 const Message = require('../Models/Message');
 
+const uploadRoot = path.resolve(__dirname, "..", process.env.UPLOAD_DIR || path.join("static", "files"));
+
 const upload = multer({
 	storage: multer.diskStorage({
 		destination: (req, file, callback) => {
 			console.log(req.query.roomId , req.body.roomId);
-			const uploadPath = path.join(__dirname, "..", "static", "files", req.query.roomId);
+			const uploadPath = path.join(uploadRoot, req.query.roomId);
 			if (!fs.existsSync(uploadPath)) {
 				fs.mkdirSync(uploadPath, { recursive: true });
 			}
