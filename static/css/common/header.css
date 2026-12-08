@@ -1,38 +1,40 @@
-header:not(.noFixed) {
-	width: 100%;
-	height: var(--headerHeight);
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	position: absolute;
-	top: 0; 
-	left: 0;
-	text-align: center;
-	background-color: #fff;
-	box-shadow: rgba(0, 0, 0, 0.2) 0px 1px 1px 0px;
-	padding: 0 calc(5 * var(--vw-to-px));
-	z-index: 100;
-}
-.logo {
-	font-family: 'Manse';
-	font-size: 1.6rem;
-}
-.logo > i {
-	font-size: 1.6rem;
-	font-style: normal;
-	color: var(--successColor);
+header {
+	&:not(.noFixed) {
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-start: 0;
+		width: 100%;
+		height: var(--headerHeight);
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		text-align: center;
+		background-color: #fff;
+		box-shadow: 0 1px 1px 0 rgb(0 0 0 / 0.2);
+		padding-inline: calc(5 * var(--vw-to-px));
+		z-index: 100;
+	}
 }
 
-/* headerCenter */
+.logo {
+	font-family: 'Manse', sans-serif;
+	font-size: 1.6rem;
+
+	& > i {
+		font-size: 1.6rem;
+		font-style: normal;
+		color: var(--successColor);
+	}
+}
+
 .headerCenter {
 	position: absolute;
-	left: 50%;
-	transform: translateX(-50%);
+	inset-inline-start: 50%;
+	translate: -50% 0;
 }
 
-/* headerRight */
 .headerRight {
-	font-family: Pretendard;
-	font-size: .9rem;
+	font-family: Pretendard, SUIT, sans-serif;
+	font-size: 0.9rem;
 	cursor: pointer;
 }

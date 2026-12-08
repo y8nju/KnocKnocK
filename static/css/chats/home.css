@@ -1,143 +1,180 @@
-.addChat i {
-	font-size: calc(4.2 * var(--vw-to-px));
+.addChat {
+	& i {
+		font-size: calc(4.2 * var(--vw-to-px));
+	}
 }
-.container > section {
-	margin-bottom: calc(3 * var(--vw-to-px));
+
+.container {
+	& > section {
+		margin-block-end: calc(3 * var(--vw-to-px));
+	}
 }
+
 .card {
 	overflow: unset;
+
+	&:last-child {
+		margin-block-end: calc(8.5 * var(--vw-to-px));
+	}
 }
-.card:last-child {
-	margin-bottom: calc(8.5 * var(--vw-to-px));
-}
+
 .roomSel {
 	width: calc(28 * var(--vw-to-px));
 	display: block;
-	font-size: .7rem;
+	font-size: 0.7rem;
 	border-radius: calc(1 * var(--vw-to-px));
 	color: var(--gray);
 	padding: calc(1 * var(--vw-to-px));
-	margin-left: auto;
+	margin-inline-start: auto;
 }
+
 .roomList {
 	display: none;
+
+	&.active {
+		display: block;
+	}
 }
-.roomList.active {
-	display: block;
-}
+
 .owner {
 	width: calc(9 * var(--vw-to-px));
-	height: calc(9 * var(--vw-to-px));
+	aspect-ratio: 1;
 	text-align: center;
 	border: 1px solid var(--beige);
 	border-radius: calc(3.3 * var(--vw-to-px));
 	background-color: var(--bgLight);
-	margin-right: calc(3 * var(--vw-to-px));
+	margin-inline-end: calc(3 * var(--vw-to-px));
 	padding: calc(1 * var(--vw-to-px));
+
+	& span {
+		display: -webkit-box;
+		overflow: hidden;
+		font-size: 0.7rem;
+		text-overflow: ellipsis;
+		overflow-wrap: anywhere;
+		line-clamp: 2;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+	}
 }
-.owner span {
-	display: -webkit-box;
-	overflow: hidden;
-	font-size: .7rem;
-	text-overflow: ellipsis;
-	word-break: break-word;
-	-webkit-line-clamp:2;
-	-webkit-box-orient: vertical;
-}
+
 .roomTit {
-	font-size: .8rem;
-	letter-spacing: calc(.1 * var(--vw-to-px));
+	font-size: 0.8rem;
+	letter-spacing: calc(0.1 * var(--vw-to-px));
 	font-weight: 600;
-	margin-right: calc(1 * var(--vw-to-px));
+	margin-inline-end: calc(1 * var(--vw-to-px));
+
+	& small {
+		color: var(--gray);
+	}
 }
-.roomTit small {
-	color: var(--gray);
+
+.private {
+	& i {
+		font-size: calc(3 * var(--vw-to-px));
+		vertical-align: middle;
+		color: var(--gray);
+		margin-block-end: calc(0.5 * var(--vw-to-px));
+	}
 }
-.private i {
-	font-size: calc(3 * var(--vw-to-px));
-	vertical-align: middle;
-	color: var(--gray);
-	margin-bottom: calc(0.5 * var(--vw-to-px));
-}
+
 .createdAt {
 	margin: auto 0 0 auto;
 }
+
 .roomInfo {
 	align-items: center;
-	font-size: .7rem;
+	font-size: 0.7rem;
 	text-align: right;
 	color: var(--gray);
-	margin-top: calc(1 * var(--vw-to-px));
-}
-.newCnt {
-	min-width: calc(3.4 * var(--vw-to-px));
-    height: calc(3.4 * var(--vw-to-px));
-	display: inline-block;
-    text-align: center;
-    font-size: .6rem;
-    line-height: calc(3.4 * var(--vw-to-px));
-    border-radius: calc(2.1 * var(--vw-to-px));
-    color: #fff;
-	opacity: 0;
-	margin-left:  auto;
-	padding: 0 calc(.4 * var(--vw-to-px));
-	transition: opacity 1s ease;
-}
-.newCnt.active {
-    background-color: var(--errorColor);
-	opacity: 1;
+	margin-block-start: calc(1 * var(--vw-to-px));
 }
 
-/* modal */
-.modal .modalTit {
-	margin: calc(4 * var(--vw-to-px)) 0;
-}
-.modal .modalFooter {
-	justify-content: center;
-}
-.modal .closeBtn {
-	margin-left: auto;
-}
-.modal form > div {
-	width: 100%;
-	min-height: calc(6.8 * var(--vw-to-px));
-	align-items: center;
-}
-.modal form > div:last-child {
-	margin: calc(5.2 * var(--vw-to-px)) 0 0;
-}	
-.modal input#password {
-	display: none;
-}
-.modal input#private:checked ~ input#password {
+.newCnt {
+	min-width: calc(3.4 * var(--vw-to-px));
+	height: calc(3.4 * var(--vw-to-px));
 	display: inline-block;
-	font-size: .7rem;
-	border-radius: calc(1 * var(--vw-to-px));
-	margin-left: calc(1 * var(--vw-to-px));
-	padding: calc(1 * var(--vw-to-px));
+	text-align: center;
+	font-size: 0.6rem;
+	line-height: calc(3.4 * var(--vw-to-px));
+	border-radius: calc(2.1 * var(--vw-to-px));
+	color: #fff;
+	opacity: 0;
+	margin-inline-start: auto;
+	padding-inline: calc(0.4 * var(--vw-to-px));
+	transition: opacity 0.4s ease;
+
+	&.active {
+		background-color: var(--errorColor);
+		opacity: 1;
+	}
 }
-.modal label[for="title"] {
-	width: 100%;
-	display: block;
-}
-.modal input.borderB {
-	width: 100%;
-	border: transparent;
-	border-bottom: var(--border);
-	border-radius: 0;
-	padding: calc(1 * var(--vw-to-px));
-}
-.modal input.borderB:focus {
-	outline: transparent;
-	border-bottom: 2px solid var(--successColor);
-}
-.modal .privateChk {
-	gap: calc(4 * var(--vw-to-px));
-	margin-top: calc(2.6 * var(--vw-to-px));
-}
-.modal .pwMsg {
-	font-size: .7rem;
-	color: var(--errorColor);
-	margin-top: calc(1 * var(--vw-to-px));
-	padding-left: calc(1 * var(--vw-to-px));
+
+/* modal overrides */
+.modal {
+	& .modalTit {
+		margin-block: calc(4 * var(--vw-to-px));
+	}
+
+	& .modalFooter {
+		justify-content: center;
+	}
+
+	& .closeBtn {
+		margin-inline-start: auto;
+	}
+
+	& form {
+		& > div {
+			width: 100%;
+			min-height: calc(6.8 * var(--vw-to-px));
+			align-items: center;
+
+			&:last-child {
+				margin-block-start: calc(5.2 * var(--vw-to-px));
+			}
+		}
+	}
+
+	& input#password {
+		display: none;
+	}
+
+	& input#private:checked ~ input#password {
+		display: inline-block;
+		font-size: 0.7rem;
+		border-radius: calc(1 * var(--vw-to-px));
+		margin-inline-start: calc(1 * var(--vw-to-px));
+		padding: calc(1 * var(--vw-to-px));
+	}
+
+	& label[for="title"] {
+		width: 100%;
+		display: block;
+	}
+
+	& input.borderB {
+		width: 100%;
+		border: transparent;
+		border-block-end: var(--border);
+		border-radius: 0;
+		padding: calc(1 * var(--vw-to-px));
+
+		&:focus {
+			outline: transparent;
+			border-block-end: 2px solid var(--successColor);
+		}
+	}
+
+	& .privateChk {
+		gap: calc(4 * var(--vw-to-px));
+		margin-block-start: calc(2.6 * var(--vw-to-px));
+	}
+
+	& .pwMsg {
+		font-size: 0.7rem;
+		color: var(--errorColor);
+		margin-block-start: calc(1 * var(--vw-to-px));
+		padding-inline-start: calc(1 * var(--vw-to-px));
+	}
 }

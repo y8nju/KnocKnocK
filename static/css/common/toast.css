@@ -1,20 +1,22 @@
 .toast {
-	width: max-content; 
+	position: absolute;
+	inset-block-end: 10%;
+	inset-inline-start: 50%;
+	translate: -50% 0;
+	width: max-content;
 	max-width: 85%;
-    display: none;
-    position: absolute; 
-	bottom: 10%; 
-	left: 50%; 
-	transform: translateX(-50%); 
+	display: none;
 	z-index: 100;
-	font-size: .8rem;
-	border-radius: 4vw; 
-	background-color: rgba(0, 0, 0, .4);
-}
-.toast .toastTxt {
-	width:fit-content; 
-	text-align: center; 
-    line-height: 1;
-    color: #fff;
-    padding: calc(2 * var(--vw-to-px)) calc(3 * var(--vw-to-px));
+	font-size: 0.8rem;
+	border-radius: 999px;
+	background-color: rgb(0 0 0 / 0.55);
+	backdrop-filter: blur(4px);
+
+	& .toastTxt {
+		width: fit-content;
+		text-align: center;
+		line-height: 1;
+		color: #fff;
+		padding: calc(2 * var(--vw-to-px)) calc(3 * var(--vw-to-px));
+	}
 }
