@@ -1,5 +1,6 @@
 require('dotenv').config();
 
+const dns = require('dns');
 const express = require('express');
 const path = require("path");
 const session = require('express-session');
@@ -18,9 +19,21 @@ if (!sessionSecret) {
 	throw new Error('SESSION_SECRET environment variable is required');
 }
 
-mongoose.connect(uri, {dbName}).catch((err) => {
-	console.log('failed' + err.message);
-});
+if (process.env.DNS_SERVERS) {
+	const dnsServers = process.env.DNS_SERVERS.split(',').map((s) => s.trim()).filter(Boolean);
+	if (dnsServers.length > 0) {
+		dns.setServers(dnsServers);
+	}
+}
+
+mongoose.set('strictQuery', true);
+mongoose.connect(uri, {dbName})
+	.then(() => {
+		console.log('MongoDB connected');
+	})
+	.catch((err) => {
+		console.error('MongoDB connection failed:', err.message);
+	});
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'view'));
@@ -35,17 +48,13 @@ app.use('/files', express.static(uploadDir));
 app.use(express.static(path.join(__dirname, 'static')));
 app.use(session({secret: sessionSecret, resave: true, saveUninitialized: true}));
 
-app.use((err, req, res, next) => {
-	console.log(err.message);
-	response.status(500).send(err.message);
-});
-
 app.get('/', (req, res) => res.redirect('/account/login'));
 
 app.use('/account', require('./Router/accountRoute'));
 app.use('/chats', require('./Router/chatRoute'));
 
 app.use((err, req, res, next) => {
+	console.error(err.message);
 	res.status(500).send(err.message);
 });
 
