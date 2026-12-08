@@ -14,10 +14,10 @@
 		<%- include("../common/header.ejs") %>
 		<main>
 			<div id="home" class="col">
-				<input type="hidden" value="<%=userSession%>" class="userSession">
+				<input type="hidden" value="<%= userSession %>" class="userSession">
 				<div class="container between">
 					<section class="row between" style="align-items: center;">
-						<h3>참여 중인 채팅<small>(<%=joinRooms.length%>)</small></h3>
+						<h3>참여 중인 채팅<small>(<%= joinRooms.length %>)</small></h3>
 						<button type="button" onclick="newRoomModal('flex')" class="addChat iconBtn"><i
 								class="fi fi-sr-add"></i></button>
 					</section>
@@ -32,287 +32,155 @@
 				<section class="roomListArea">
 					<div class="roomList active" id="joinList" title="참여 중인 채팅">
 						<% joinRooms.forEach(room => { %>
-						<!-- 참여 중인 채팅방의 경우 비밀번호를 받지 않아도 됨 -->
-						<article class="card row" id="room_<%= room._id %>"
-							onclick="location.href='/chats/room?_id=<%= room._id %>'">
-							<div class="row center owner">
-								<span><%=room.owner%></span>
-							</div>
-							<div class="grow1">
-								<div class="row">
-									<span class="roomTit"><%=room.title%> <small><%=room.joiner.length%></small></span>
-									<% if(room.type=='private') { %>
-									<span class="private"><i class="fi fi-sr-lock"></i></span>
-									<% } %>
-									<span class="createdAt">
-										<% if(new Date(new Object(room.lastMsg).createdAt).toLocaleDateString() == today.toLocaleDateString()) { %>
-										<%= new Object(room.lastMsg).createdAt.toLocaleTimeString().substring(0, new Object(room.lastMsg).createdAt.toLocaleTimeString().lastIndexOf(':'))%>
-										<% }else { %>
-										<%= new Object(room.lastMsg).createdAt ? new Date(new Object(room.lastMsg).createdAt).toLocaleDateString().slice(6) : '' %>
-										<% } %>
-									</span>
-								</div>
-								<div class="roomInfo row between">
-									<span class="lastMsg">
-										<% if(new Object(room.lastMsg).data == 'chat') { %>
-										<%= new Object(room.lastMsg).content ?? '' %>
-										<% }else if(new Object(room.lastMsg).data == 'file') { %>
-										사진
-										<% } %>
-									</span>
-									<span class="newCnt"><%= room.count%></span>
-								</div>
-							</div>
-						</article>
+							<%- include("./components/roomCard.ejs", { room, idPrefix: "room_", directLink: true, showPreview: true }) %>
 						<% }) %>
 					</div>
 					<div class="roomList" id="allList" title="전체 채팅">
 						<% rooms.forEach(room => { %>
-						<article class="card row" id="allRoom_<%= room._id %>" data-id="<%= room._id %>"
-							data-type="<%= room.type %>" data-joiners="<%= room.joinerList %>"
-							onclick="linkToRoom(this.dataset.id, this.dataset.type, this.dataset.joiners)">
-							<div class="row center owner">
-								<span><%=room.owner%></span>
-							</div>
-							<div class="grow1">
-								<div class="row">
-									<span class="roomTit"><%=room.title%> <small><%=room.joiner.length%></small></span>
-									<% if(room.type=='private') { %>
-									<span class="private"><i class="fi fi-sr-lock"></i></span>
-									<% } %>
-									<span class="createdAt">
-										<% if(new Date(new Object(room.lastMsg).createdAt).toLocaleDateString() == today.toLocaleDateString()) { %>
-										<%= new Object(room.lastMsg).createdAt.toLocaleTimeString().substring(0, new Object(room.lastMsg).createdAt.toLocaleTimeString().lastIndexOf(':'))%>
-										<% }else { %>
-										<%= new Object(room.lastMsg).createdAt ? new Date(new Object(room.lastMsg).createdAt).toLocaleDateString().slice(6) : '' %>
-										<% } %>
-									</span>
-								</div>
-								<div class="roomInfo row between">
-									<span class="lastMsg">
-										<% if(new Object(room.lastMsg).data == 'chat') { %>
-										<%= new Object(room.lastMsg).content ?? '' %>
-										<% }else if(new Object(room.lastMsg).data == 'file') { %>
-										사진
-										<% } %>
-									</span>
-									<span class="newCnt"><%= room.count%></span>
-								</div>
-							</div>
-						</article>
+							<%- include("./components/roomCard.ejs", { room, idPrefix: "allRoom_", directLink: false, showPreview: true }) %>
 						<% }) %>
 					</div>
 					<div class="roomList" id="notList" title="미참여 채팅">
 						<% notRooms.forEach(room => { %>
-						<article class="card row" data-id="<%= room._id %>" data-type="<%= room.type %>"
-							data-joiners="<%= room.joinerList %>"
-							onclick="linkToRoom(this.dataset.id, this.dataset.type, this.dataset.joiners)">
-							<div class="row center owner">
-								<span><%=room.owner%></span>
-							</div>
-							<div class="grow1">
-								<div class="row">
-									<span class="roomTit"><%=room.title%> <small><%=room.joiner.length%></small></span>
-									<% if(room.type=='private') { %>
-									<span class="private"><i class="fi fi-sr-lock"></i></span>
-									<% } %>
-									<span class="createdAt"></span>
-								</div>
-								<div class="roomInfo row between">
-									<span class="lastMsg"></span>
-									<span class="newCnt"></span>
-								</div>
-							</div>
-						</article>
+							<%- include("./components/roomCard.ejs", { room, idPrefix: null, directLink: false, showPreview: false }) %>
 						<% }) %>
 					</div>
 				</section>
 			</div>
-		</div>
-		<div class="modal" id="newRoomModal" title="채팅방 개설 모달">
-			<article class="modalContent card">
-				<div class="row">
-					<button type="button" class="btn closeBtn" onclick="newRoomModal('none')">닫기</button>
-				</div>
-				<div class="modalTit">
-					<h3>채팅방개설</h3>
-				</div>
-				<div class="modalBody">
-					<form action="/chats/open" method="post">
-						<div>
-							<label for="title">
-								<input type="text" name="title" id="title" class="borderB" placeholder="채팅방 이름을 입력해주세요">
-							</label>
-						</div>
-						<div class="row privateChk">
-							<label for="public" class="customLabel">
-								<input type="radio" name="type" value="public" id="public" class="customRadio" checked> 공개
-							</label>
-							<label for="private" class="customLabel grow1">
-								<input type="radio" name="type" value="private" id="private" class="customRadio"> 비공개
-								<input type="text" name="password" id="password" placeholder="비밀번호를 입력하세요" class="grow1">
-							</label>
-						</div>
-						<div class="row center">
-							<button type="submit" class="btn confirmBtn">방 개설</button>
-						</div>
-					</form>
-				</div>
-			</article>
-		</div>
-		<div class="modal" id="pwChkModal" title="비밀번호 체크 모달">
-			<article class="modalContent card">
-				<div class="row">
-					<button type="button" class="btn closeBtn" onclick="pwChkModal('none')">닫기</button>
-				</div>
-				<div class="modalTit">
-					<h3>비밀번호 확인</h3>
-				</div>
-				<div class="modalBody">
-					<form action="" onsubmit="return false">
-						<input type="hidden" name="_id" class="roomId">
-						<div>
-							<label for="pwChk">
-								<input type="password" name="pwChk" id="pwChk" class="borderB" placeholder="비밀번호를 입력해주세요"
-									onchange="pwChkApi(event)">
-							</label>
-							<p class="pwMsg"></p>
-						</div>
-						<div class="row center">
-							<button type="submit" class="btn confirmBtn" disabled>확인</button>
-						</div>
-					</form>
-				</div>
-			</article>
-		</div>
-		<div class="toast">
-			<p class="toastTxt"></p>
-		</div>
-	</main>
+		</main>
+		<%- include("../common/modal.ejs", {
+			id: "newRoomModal",
+			modalTitle: "채팅방 개설 모달",
+			title: "채팅방개설",
+			closeHandler: "newRoomModal('none')",
+			bodyPartial: "../chats/components/newRoomForm.ejs"
+		}) %>
+		<%- include("../common/modal.ejs", {
+			id: "pwChkModal",
+			modalTitle: "비밀번호 체크 모달",
+			title: "비밀번호 확인",
+			closeHandler: "pwChkModal('none')",
+			bodyPartial: "../chats/components/pwChkForm.ejs"
+		}) %>
+		<%- include("../common/toast.ejs") %>
 	</div>
+	<script src="/js/common/ui.js"></script>
 	<script>
-		isNewCnt()
+		isNewCnt();
 
 		function linkToRoom(id, type, joiners) {
-			let userSession = document.querySelector('.userSession').value;
+			const userSession = document.querySelector('.userSession').value;
 			if (type == 'public' || joiners.includes(userSession)) {
-				location.href = `/chats/room?_id=${id}`
+				location.href = `/chats/room?_id=${id}`;
 			} else {
 				pwChkModal('flex', id);
 			}
 		}
 
 		function roomSel() {
-			let roomSel = document.querySelector('.roomSel');
-			let selVal = roomSel.options[roomSel.selectedIndex].value;
-			let roomList = document.querySelectorAll('.roomList');
-			roomList.forEach((elm) => {
+			const roomSelEl = document.querySelector('.roomSel');
+			const selectedOption = roomSelEl.options[roomSelEl.selectedIndex];
+			const selVal = selectedOption.value;
+			document.querySelectorAll('.roomList').forEach((elm) => {
 				elm.classList.remove('active');
-			})
-			document.querySelector('#' + selVal).classList.add('active');
-			let selName = roomSel.options[roomSel.selectedIndex].dataset.name;
-			let rooms = document.querySelectorAll(`.active .card`)
-			document.querySelector('h3').innerHTML = `${selName}<small>(${rooms.length})</small>`
-		}
-
-		function newRoomModal(e) {
-			document.querySelector('#newRoomModal').style.display = e;
-		}
-
-		function pwChkModal(e, roomId) {
-			document.querySelector('#pwChkModal').style.display = e;
-			document.querySelector(`.roomId`).setAttribute('value', `${roomId}`);
-			document.querySelector(`#pwChkModal form`).setAttribute('action', `/chats/room?_id=${roomId}`)
-		}
-		async function pwChkApi(evt) {
-			let pwChkBtn = document.querySelector(`#pwChkModal .confirmBtn`);
-			let roomId = document.querySelector(`.roomId`).value;
-			let pwMsg = document.querySelector('.pwMsg')
-			let response = await fetch(`/chats/api/pwChk?_id=${roomId}&password=${evt.target.value}`, {
-				method: "get"
 			});
-			let json = await response.json();
-			console.log(json)
+			document.querySelector('#' + selVal).classList.add('active');
+			const selName = selectedOption.dataset.name;
+			const rooms = document.querySelectorAll('.active .card');
+			document.querySelector('h3').innerHTML = `${selName}<small>(${rooms.length})</small>`;
+		}
+
+		function newRoomModal(display) {
+			setModalDisplay('newRoomModal', display);
+		}
+
+		function pwChkModal(display, roomId) {
+			setModalDisplay('pwChkModal', display);
+			if (roomId !== undefined) {
+				document.querySelector('.roomId').setAttribute('value', `${roomId}`);
+				document.querySelector('#pwChkModal form').setAttribute('action', `/chats/room?_id=${roomId}`);
+			}
+		}
+
+		async function pwChkApi(evt) {
+			const pwChkBtn = document.querySelector('#pwChkModal .confirmBtn');
+			const roomId = document.querySelector('.roomId').value;
+			const pwMsg = document.querySelector('.pwMsg');
+			const response = await fetch(`/chats/api/pwChk?_id=${roomId}&password=${evt.target.value}`, {
+				method: 'get'
+			});
+			const json = await response.json();
+			console.log(json);
 			if (json.success) {
 				pwChkBtn.disabled = false;
 				pwMsg.innerHTML = '';
-				document.querySelector(`#pwChkModal form`).setAttribute('onsubmit', '');
+				document.querySelector('#pwChkModal form').setAttribute('onsubmit', '');
 			} else {
 				pwChkBtn.disabled = true;
-				pwMsg.innerHTML = '⩗ 비밀번호가 일치하지 않습니다';
-				if (evt.target.value.trim().length == 0) {
-					pwMsg.innerHTML = '';
-				}
+				pwMsg.innerHTML = evt.target.value.trim().length === 0 ? '' : '⩗ 비밀번호가 일치하지 않습니다';
 			}
 		}
-		const ws = new WebSocket(`ws://${location.host}/chats/sse`);
+
+		function updateRoomCardPreview(roomId, text, formattedTime) {
+			[`#room_${roomId}`, `#allRoom_${roomId}`].forEach((selector) => {
+				const msgEl = document.querySelector(`${selector} .lastMsg`);
+				const timeEl = document.querySelector(`${selector} .createdAt`);
+				if (msgEl) msgEl.textContent = text;
+				if (timeEl) timeEl.textContent = formattedTime;
+			});
+		}
+
+		const ws = createWebSocket('/chats/sse');
 		ws.onmessage = function (recv) {
-			let message = JSON.parse(recv.data);
-			let userSession = document.querySelector('.userSession').value;
+			const message = JSON.parse(recv.data);
+			const userSession = document.querySelector('.userSession').value;
 			switch (message.type) {
 				case 'new':
 					if (message.session !== userSession) {
-						document.querySelector('.toast').style.display = 'block';
-						document.querySelector('.toastTxt').innerHTML = '새로 개설된 채팅방이 있습니다';
-						setTimeout(function () {
-							location.reload();
-						}, 2000);
+						showToast('새로 개설된 채팅방이 있습니다', { reloadAfterMs: 2000 });
 					}
 					break;
-				case "added":
+				case 'added':
 					checkCount(message.roomId);
 					lastMsg(message.roomId);
 					break;
 				case 'delete':
 					if (message.session !== userSession) {
-						document.querySelector('.toast').style.display = 'block';
-						document.querySelector('.toastTxt').innerHTML = `참여 중인 ${message.roomTitle}채팅이 삭제되었습니다`;
-						setTimeout(function () {
-							location.reload();
-						}, 2000);
+						showToast(`참여 중인 ${message.roomTitle}채팅이 삭제되었습니다`, { reloadAfterMs: 2000 });
 					}
 					break;
 			}
-		}
+		};
+
 		async function checkCount(roomId) {
-			let response = await fetch("/chats/api/checkcount?roomId=" + roomId);
-			let json = await response.json();
+			const response = await fetch('/chats/api/checkcount?roomId=' + roomId);
+			const json = await response.json();
 			if (json.success) {
-				document.querySelector(`#room_${roomId} .newCnt`).innerHTML = json.count;
-				document.querySelector(`#allRoom_${roomId} .newCnt`).innerHTML = json.count;
+				[`#room_${roomId}`, `#allRoom_${roomId}`].forEach((selector) => {
+					const cntEl = document.querySelector(`${selector} .newCnt`);
+					if (cntEl) cntEl.textContent = json.count;
+				});
 				isNewCnt();
 			}
 		}
+
 		async function lastMsg(roomId) {
-			let response = await fetch("/chats/api/lastMsg?roomId=" + roomId);
-			let json = await response.json();
-			if (json.success) {
-				let lastMsg = document.querySelector(`#room_${roomId} .lastMsg`);
-				let lastMsgTime = document.querySelector(`#room_${roomId} .createdAt`);
-				let allLastMsg = document.querySelector(`#allRoom_${roomId} .lastMsg`);
-				let allLastMsgTime = document.querySelector(`#allRoom_${roomId} .createdAt`);
-				let msgType = json.lastMsg[0].data
-				if (msgType == 'chat') {
-					lastMsg.innerHTML = json.lastMsg[0].content;
-					lastMsgTime.innerHTML = new Date(json.lastMsg[0].createdAt).toLocaleTimeString().substring(0,
-						new Date(json.lastMsg[0].createdAt).toLocaleTimeString().lastIndexOf(':'))
-					allLastMsg.innerHTML = json.lastMsg[0].content;
-					allLastMsgTime.innerHTML = new Date(json.lastMsg[0].createdAt).toLocaleTimeString().substring(0,
-						new Date(json.lastMsg[0].createdAt).toLocaleTimeString().lastIndexOf(':'))
-				} else if (msgType == 'file') {
-					lastMsg.innerHTML = '사진';
-					lastMsgTime.innerHTML = new Date(json.lastMsg[0].createdAt).toLocaleTimeString().substring(0,
-						new Date(json.lastMsg[0].createdAt).toLocaleTimeString().lastIndexOf(':'))
-					allLastMsg.innerHTML = '사진';
-					allLastMsgTime.innerHTML = new Date(json.lastMsg[0].createdAt).toLocaleTimeString().substring(0,
-						new Date(json.lastMsg[0].createdAt).toLocaleTimeString().lastIndexOf(':'))
+			const response = await fetch('/chats/api/lastMsg?roomId=' + roomId);
+			const json = await response.json();
+			if (json.success && json.lastMsg[0]) {
+				const latest = json.lastMsg[0];
+				const formattedTime = formatTimeShort(latest.createdAt);
+				if (latest.data === 'chat') {
+					updateRoomCardPreview(roomId, latest.content, formattedTime);
+				} else if (latest.data === 'file') {
+					updateRoomCardPreview(roomId, '사진', formattedTime);
 				}
 			}
 		}
 
 		function isNewCnt() {
-			let newCnt = document.querySelectorAll('.newCnt');
-			for (cnt of newCnt) {
+			const newCnt = document.querySelectorAll('.newCnt');
+			for (const cnt of newCnt) {
 				if (parseInt(cnt.textContent) > 0) {
 					cnt.classList.add('active');
 				} else {

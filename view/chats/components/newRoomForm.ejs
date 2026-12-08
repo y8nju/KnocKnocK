@@ -1,0 +1,19 @@
+<form action="/chats/open" method="post">
+	<div>
+		<label for="title">
+			<input type="text" name="title" id="title" class="borderB" placeholder="채팅방 이름을 입력해주세요">
+		</label>
+	</div>
+	<div class="row privateChk">
+		<label for="public" class="customLabel">
+			<input type="radio" name="type" value="public" id="public" class="customRadio" checked> 공개
+		</label>
+		<label for="private" class="customLabel grow1">
+			<input type="radio" name="type" value="private" id="private" class="customRadio"> 비공개
+			<input type="text" name="password" id="password" placeholder="비밀번호를 입력하세요" class="grow1">
+		</label>
+	</div>
+	<div class="row center">
+		<button type="submit" class="btn confirmBtn">방 개설</button>
+	</div>
+</form>

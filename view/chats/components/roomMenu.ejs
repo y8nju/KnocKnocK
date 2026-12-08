@@ -1,0 +1,37 @@
+<nav title="메뉴">
+	<div class="menu col">
+		<div class="menuHeader">
+			<button type="button" class="iconBtn closeBtn" onclick="navHide()"><i class="fi fi-rr-cross"></i></button>
+			<h3><%= room.title %></h3>
+			<p class="joinerNum"><span><%= room.joiner.length %></span> 명 참여중</p>
+			<dl>
+				<dt>개설자</dt>
+				<dd><%= room.owner %></dd>
+				<dt>개설일</dt>
+				<dd><%= room.createdAt.toLocaleDateString() %></dd>
+			</dl>
+			<% if (room.owner == userSession) { %>
+				<a href="/chats/delete?_id=<%= room._id %>" class="roomDelLink">채팅방 삭제하기</a>
+			<% } %>
+		</div>
+		<div class="joinerList">
+			<h3>참여자</h3>
+			<% room.joiner.forEach(elm => { %>
+			<p class="user row">
+				<span class="icon"><i class="fi fi-rr-portrait"></i></span>
+				<% if (elm.joinerName == userSession) { %>
+					<span class="userMe">나</span>
+				<% } %>
+				<span><%= elm.joinerName %></span>
+			</p>
+			<% }) %>
+		</div>
+		<div class="menuFooter">
+			<a href="/chats/exit?_id=<%= room._id %>" class="row">
+				<span class="iconBtn"><i class="fi fi-rr-exit"></i></span>
+				<span>채팅 나가기</span>
+			</a>
+		</div>
+	</div>
+	<div class="overlay" onclick="navHide()"></div>
+</nav>

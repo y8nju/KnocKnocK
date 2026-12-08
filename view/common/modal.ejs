@@ -1,0 +1,13 @@
+<div class="modal" id="<%= id %>" title="<%= modalTitle %>">
+	<article class="modalContent card">
+		<div class="row">
+			<button type="button" class="btn closeBtn" onclick="<%= closeHandler %>">닫기</button>
+		</div>
+		<div class="modalTit">
+			<h3><%= title %></h3>
+		</div>
+		<div class="modalBody">
+			<%- include(bodyPartial) %>
+		</div>
+	</article>
+</div>

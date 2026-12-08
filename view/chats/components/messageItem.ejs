@@ -1,0 +1,20 @@
+<% if (message.data !== 'serverMsg') { %>
+<div class="msgArea <%= message.type %> row">
+	<div class="msgContent">
+		<div class="talker"><%= message.talker %> </div>
+		<div class="msg">
+			<% if (message.data === 'chat') { %>
+				<%= message.content %>
+			<% } else if (message.data === 'file') { %>
+				<img src="<%= message.content %>">
+			<% } %>
+		</div>
+	</div>
+	<div class="msgInfo">
+		<div class="unreadCnt"><%= message.unread.length %></div>
+		<div class="time"><%= formatMessageTime(message.createdAt, today) %></div>
+	</div>
+</div>
+<% } else { %>
+<div class="serverMsg"><%= message.content %></div>
+<% } %>

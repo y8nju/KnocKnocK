@@ -1,10 +1,16 @@
-<header>
+<% if (typeof variant !== 'undefined' && variant === 'account') { %>
+<header class="noFixed row">
 	<div class="headerLeft">
-
+		<h2 class="logo">knoc<i>K</i>nocK</h2>
 	</div>
+	<div class="headerRight"></div>
+</header>
+<% } else { %>
+<header>
+	<div class="headerLeft"></div>
 	<div class="headerCenter">
 		<a href="/chats" class="logo">knoc<i>K</i>nocK</a>
 	</div>
-	<div class="headerRight">
-	</div>
+	<div class="headerRight"></div>
 </header>
+<% } %>

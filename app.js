@@ -6,6 +6,7 @@ const session = require('express-session');
 const app = express();
 const wsInstance = require('express-ws')(app);
 const mongoose = require('mongoose');
+const { formatRoomLastTime, formatMessageTime } = require('./utils/dateFormat');
 
 const port = Number(process.env.PORT) || 8080;
 const uri = process.env.MONGODB_URI;
@@ -24,6 +25,8 @@ mongoose.connect(uri, {dbName}).catch((err) => {
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'view'));
 app.locals.appUrl = process.env.APP_URL || 'http://knocknock.kro.kr/';
+app.locals.formatRoomLastTime = formatRoomLastTime;
+app.locals.formatMessageTime = formatMessageTime;
 
 app.use(express.urlencoded({'extended': true}));
 app.use(express.json());

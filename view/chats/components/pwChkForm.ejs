@@ -1,0 +1,13 @@
+<form action="" onsubmit="return false">
+	<input type="hidden" name="_id" class="roomId">
+	<div>
+		<label for="pwChk">
+			<input type="password" name="pwChk" id="pwChk" class="borderB" placeholder="비밀번호를 입력해주세요"
+				onchange="pwChkApi(event)">
+		</label>
+		<p class="pwMsg"></p>
+	</div>
+	<div class="row center">
+		<button type="submit" class="btn confirmBtn" disabled>확인</button>
+	</div>
+</form>

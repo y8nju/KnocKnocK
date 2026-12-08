@@ -1,0 +1,37 @@
+<article
+	class="card row"
+	<% if (idPrefix) { %>id="<%= idPrefix %><%= room._id %>"<% } %>
+	<% if (directLink) { %>
+		onclick="location.href='/chats/room?_id=<%= room._id %>'"
+	<% } else { %>
+		data-id="<%= room._id %>"
+		data-type="<%= room.type %>"
+		data-joiners="<%= room.joinerList || '' %>"
+		onclick="linkToRoom(this.dataset.id, this.dataset.type, this.dataset.joiners)"
+	<% } %>
+>
+	<div class="row center owner">
+		<span><%= room.owner %></span>
+	</div>
+	<div class="grow1">
+		<div class="row">
+			<span class="roomTit"><%= room.title %> <small><%= room.joiner.length %></small></span>
+			<% if (room.type === 'private') { %>
+			<span class="private"><i class="fi fi-sr-lock"></i></span>
+			<% } %>
+			<span class="createdAt"><% if (showPreview) { %><%= formatRoomLastTime(room.lastMsg, today) %><% } %></span>
+		</div>
+		<div class="roomInfo row between">
+			<span class="lastMsg">
+				<% if (showPreview && room.lastMsg) { %>
+					<% if (room.lastMsg.data === 'chat') { %>
+						<%= room.lastMsg.content ?? '' %>
+					<% } else if (room.lastMsg.data === 'file') { %>
+						사진
+					<% } %>
+				<% } %>
+			</span>
+			<span class="newCnt"><% if (showPreview) { %><%= room.count %><% } %></span>
+		</div>
+	</div>
+</article>
